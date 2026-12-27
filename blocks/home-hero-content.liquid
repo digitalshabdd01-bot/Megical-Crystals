@@ -1,0 +1,144 @@
+{% doc %}
+  Renders editable homepage hero copy and calls to action.
+
+  @example
+  {% content_for 'block', type: 'home-hero-content', id: 'content' %}
+{% enddoc %}
+
+<div
+  class="home-hero-content"
+  style="--home-hero-content-max-width: {{ block.settings.max_width }}px;"
+  {{ block.shopify_attributes }}
+>
+  {% if block.settings.eyebrow != blank %}
+    <p class="home-hero-content__eyebrow">{{ block.settings.eyebrow | escape }}</p>
+  {% endif %}
+  {% if block.settings.heading != blank %}
+    <h1 class="home-hero-content__heading">{{ block.settings.heading | escape | newline_to_br }}</h1>
+  {% endif %}
+  {% if block.settings.description != blank %}
+    <div class="home-hero-content__description">{{ block.settings.description }}</div>
+  {% endif %}
+  {% if block.settings.primary_label != blank or block.settings.secondary_label != blank %}
+    <div class="home-hero-content__actions">
+      {% if block.settings.primary_label != blank and block.settings.primary_link != blank %}
+        <a
+          class="home-hero-content__button home-hero-content__button--primary"
+          href="{{ block.settings.primary_link }}"
+        >
+          {{- block.settings.primary_label | escape -}}
+        </a>
+      {% endif %}
+      {% if block.settings.secondary_label != blank and block.settings.secondary_link != blank %}
+        <a
+          class="home-hero-content__button home-hero-content__button--secondary"
+          href="{{ block.settings.secondary_link }}"
+        >
+          {{- block.settings.secondary_label | escape -}}
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+
+{% stylesheet %}
+  .home-hero-content {
+    width: 100%;
+    max-width: var(--home-hero-content-max-width);
+  }
+  .home-hero-content__eyebrow {
+    margin: 0 0 1rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .home-hero-content__heading {
+    margin: 0;
+    font-size: clamp(2.5rem, 5vw, 5rem);
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+  .home-hero-content__description {
+    max-width: 35rem;
+    margin-block: 1.5rem 0;
+    font-size: clamp(1rem, 1.5vw, 1.25rem);
+    line-height: 1.35;
+  }
+  .home-hero-content__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .home-hero-content__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--home-hero-button-background);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: opacity 150ms ease;
+  }
+  .home-hero-content__button:hover {
+    opacity: 0.78;
+  }
+  .home-hero-content__button--primary {
+    color: var(--home-hero-button-text);
+    background: var(--home-hero-button-background);
+  }
+  .home-hero-content__button--secondary {
+    color: var(--home-hero-heading);
+    background: transparent;
+  }
+  @media screen and (max-width: 749px) {
+    .home-hero-content__heading {
+      font-size: clamp(2.25rem, 12vw, 4rem);
+    }
+    .home-hero-content__button {
+      flex: 1 1 11rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.content",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:settings.text", "default": "Natural beauty, thoughtfully sourced" },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "Explore crystals, gemstones & jewellery"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "t:settings.text",
+      "default": "<p>A wide selection of natural crystals, gemstones and handcrafted jewellery for collectors, retailers and businesses.</p>"
+    },
+    { "type": "text", "id": "primary_label", "label": "t:settings.label", "default": "Shop healing crystals" },
+    { "type": "url", "id": "primary_link", "label": "t:settings.link" },
+    { "type": "text", "id": "secondary_label", "label": "t:settings.label", "default": "View jewellery" },
+    { "type": "url", "id": "secondary_link", "label": "t:settings.link" },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "t:settings.max_width",
+      "min": 280,
+      "max": 720,
+      "step": 10,
+      "unit": "px",
+      "default": 560
+    }
+  ],
+  "presets": [{ "name": "t:names.content" }]
+}
+{% endschema %}

@@ -1,0 +1,54 @@
+{% doc %}
+  Renders the selected image or video for the homepage hero.
+  @param {string} media_type - Either 'image' or 'video'.
+  @param {image} image - The merchant-selected hero image.
+  @param {video} video - The merchant-selected hero video.
+  @param {string} mobile_media_type - Mobile media type.
+  @param {image} mobile_image - Optional mobile image.
+  @param {video} mobile_video - Optional mobile video.
+  @param {boolean} use_generated_mobile_image - Use the generated project image when no mobile picker is set.
+  @param {string} alt - Fallback alt text for the image.
+  @param {string} [loading] - Image loading mode.
+  @example
+  {% render 'home-hero-media', image: section.settings.image, alt: section.settings.image_alt %}
+{% enddoc %}
+
+{% assign mobile_has_media = false %}
+{% if mobile_media_type == 'video' and mobile_video != blank %}
+  {% assign mobile_has_media = true %}
+{% elsif mobile_media_type == 'image' and mobile_image != blank %}
+  {% assign mobile_has_media = true %}
+{% endif %}
+
+<div class="home-hero__media-variant home-hero__media-variant--desktop">
+  {% if media_type == 'video' and video != blank %}
+    {{ video | video_tag: autoplay: true, loop: true, controls: false, muted: true, class: 'home-hero__media-element' }}
+  {% elsif image != blank %}
+    {{ image | image_url: width: 2400 | image_tag: width: image.width, height: image.height, widths: '480, 720, 960, 1200, 1600, 2000, 2400', sizes: '100vw', alt: alt, loading: loading, fetchpriority: 'high' }}
+  {% else %}
+    {{ 'lifestyle-1' | placeholder_svg_tag: 'home-hero__placeholder' }}
+  {% endif %}
+</div>
+
+<div class="home-hero__media-variant home-hero__media-variant--mobile">
+  {% if mobile_has_media and mobile_media_type == 'video' %}
+    {{ mobile_video | video_tag: autoplay: true, loop: true, controls: false, muted: true, class: 'home-hero__media-element' }}
+  {% elsif mobile_has_media and mobile_media_type == 'image' %}
+    {{ mobile_image | image_url: width: 1600 | image_tag: width: mobile_image.width, height: mobile_image.height, widths: '360, 480, 600, 800, 1200, 1600', sizes: '100vw', alt: alt, loading: loading, fetchpriority: 'high' }}
+  {% elsif use_generated_mobile_image %}
+    <img
+      src="{{ 'home-hero-mobile-generated.png' | asset_url }}"
+      width="1126"
+      height="1408"
+      alt="{{ alt | escape }}"
+      loading="{{ loading | default: 'lazy' }}"
+      fetchpriority="high"
+    >
+  {% elsif media_type == 'video' and video != blank %}
+    {{ video | video_tag: autoplay: true, loop: true, controls: false, muted: true, class: 'home-hero__media-element' }}
+  {% elsif image != blank %}
+    {{ image | image_url: width: 1600 | image_tag: width: image.width, height: image.height, widths: '360, 480, 600, 800, 1200, 1600', sizes: '100vw', alt: alt, loading: loading, fetchpriority: 'high' }}
+  {% else %}
+    {{ 'lifestyle-1' | placeholder_svg_tag: 'home-hero__placeholder' }}
+  {% endif %}
+</div>
