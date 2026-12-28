@@ -1,3 +1,12 @@
+{% comment %}
+  Homepage hero. Mobile media, copy, actions, and benefits share the section settings.
+  @example
+  Add Home hero to the homepage and choose desktop and optional mobile media.
+{% endcomment %}
+{% liquid
+  assign heading_first_word = section.settings.heading | split: ' ' | first
+  assign heading_remainder = section.settings.heading | remove_first: heading_first_word | strip
+%}
 
 <section
   class="home-hero home-hero--{{ section.settings.image_position }}"
@@ -12,12 +21,34 @@
   "
 >
   <div class="home-hero__inner">
+    <div class="home-hero__media">
+      {% render 'home-hero-media',
+        media_type: section.settings.media_type,
+        image: section.settings.image,
+        video: section.settings.video,
+        mobile_media_type: section.settings.mobile_media_type,
+        mobile_image: section.settings.mobile_image,
+        mobile_video: section.settings.mobile_video,
+        alt: section.settings.image_alt,
+        loading: 'eager'
+      %}
+    </div>
+
+    <svg class="home-hero__wave" viewBox="0 0 400 42" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 19 C90 -8 154 5 235 26 C310 46 363 19 400 3 L400 42 H0 Z"></path>
+    </svg>
+
     <div class="home-hero__content" style="--home-hero-content-max-width: {{ section.settings.max_width }}px;">
-      {% if section.settings.eyebrow != blank %}
-        <p class="home-hero-content__eyebrow">{{ section.settings.eyebrow | escape }}</p>
-      {% endif %}
+      <div class="home-hero__intro">
+        {% if section.settings.eyebrow != blank %}
+          <p class="home-hero-content__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {% endif %}
+        <svg class="home-hero__ornament" viewBox="0 0 80 32" aria-hidden="true">
+          <path d="M2 16h25m26 0h25M40 3l9 10-9 16-9-16 9-10Zm-9 10h18m-9-10v26"></path>
+        </svg>
+      </div>
       {% if section.settings.heading != blank %}
-        <h1 class="home-hero-content__heading">{{ section.settings.heading | escape | newline_to_br }}</h1>
+        <h1 class="home-hero-content__heading"><span class="home-hero-content__heading-accent">{{ heading_first_word | escape }}</span>{% if heading_remainder != blank %} {{ heading_remainder | escape | newline_to_br }}{% endif %}</h1>
       {% endif %}
       {% if section.settings.description != blank %}
         <div class="home-hero-content__description">{{ section.settings.description }}</div>
@@ -40,19 +71,27 @@
           </a>
         {% endif %}
       </div>
-    </div>
 
-    <div class="home-hero__media">
-      {% render 'home-hero-media',
-        media_type: section.settings.media_type,
-        image: section.settings.image,
-        video: section.settings.video,
-        mobile_media_type: section.settings.mobile_media_type,
-        mobile_image: section.settings.mobile_image,
-        mobile_video: section.settings.mobile_video,
-        alt: section.settings.image_alt,
-        loading: 'eager'
-      %}
+      <ul class="home-hero__benefits" role="list">
+        {% if section.settings.natural_benefit != blank %}
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M27 5C13 6 5 12 5 23c0 3 2 5 5 5 11 0 17-8 17-23ZM7 25c5-6 10-10 17-14"></path></svg>
+            <span>{{ section.settings.natural_benefit | escape }}</span>
+          </li>
+        {% endif %}
+        {% if section.settings.craft_benefit != blank %}
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="m10 4-6 8 12 16 12-16-6-8H10Zm-6 8h24M10 4l6 8 6-8m-6 8v16"></path></svg>
+            <span>{{ section.settings.craft_benefit | escape }}</span>
+          </li>
+        {% endif %}
+        {% if section.settings.shipping_benefit != blank %}
+          <li>
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 7h17v15H3V7Zm17 5h5l4 5v5h-9V12ZM9 26a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm16 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path></svg>
+            <span>{{ section.settings.shipping_benefit | escape }}</span>
+          </li>
+        {% endif %}
+      </ul>
     </div>
   </div>
 </section>
@@ -70,6 +109,12 @@
     min-height: clamp(25rem, 37vw, 36rem);
     margin-inline: auto;
     overflow: hidden;
+  }
+
+  .home-hero__wave,
+  .home-hero__ornament,
+  .home-hero__benefits {
+    display: none;
   }
 
   .home-hero__content {
@@ -186,12 +231,20 @@
       display: flex;
       flex-direction: column;
       min-height: 0;
+      background: var(--home-hero-background);
     }
 
     .home-hero__media {
       position: relative;
       order: 0;
-      aspect-ratio: 4 / 3;
+      flex: none;
+      aspect-ratio: 1.65;
+      overflow: hidden;
+    }
+
+    .home-hero__media-variant > img,
+    .home-hero__media-variant > video {
+      object-position: 72% center;
     }
 
     .home-hero__media-variant--desktop {
@@ -202,19 +255,138 @@
       display: block;
     }
 
-    .home-hero__content {
+    .home-hero__wave {
+      position: relative;
+      z-index: 1;
+      display: block;
       order: 1;
       width: 100%;
+      height: 2.5rem;
+      margin-top: -2.4rem;
+      fill: var(--home-hero-background);
+      stroke: #d3a1b1;
+      stroke-width: 2;
+    }
+
+    .home-hero__content {
+      order: 2;
+      width: 100%;
       min-height: 0;
-      padding: 2rem 1.25rem 2.5rem;
-      background: var(--home-hero-background);
+      padding: 0.75rem 1.25rem 1.75rem;
+      background-color: var(--home-hero-background);
+      background-image: radial-gradient(circle at 100% 74%, rgb(248 211 219 / 40%), transparent 44%);
+    }
+
+    .home-hero__intro {
+      align-self: stretch;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .home-hero-content__eyebrow {
+      margin: 0;
+      font-size: clamp(0.64rem, 2.5vw, 0.8rem);
+      font-weight: 500;
+      letter-spacing: 0.13em;
+    }
+
+    .home-hero__ornament {
+      display: block;
+      width: 5rem;
+      height: 2rem;
+      margin: 0.25rem auto 0;
+      fill: none;
+      stroke: var(--home-hero-button-background);
+      stroke-width: 1.5;
     }
 
     .home-hero-content__heading {
-      font-size: clamp(2.25rem, 12vw, 4rem);
+      max-width: 11ch;
+      font-family: var(--font-body--family, Arial, sans-serif);
+      font-size: clamp(2.45rem, 10.4vw, 4rem);
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.045em;
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
     }
+
+    .home-hero-content__heading-accent {
+      color: var(--home-hero-button-background);
+    }
+
+    .home-hero-content__description {
+      margin-top: 1rem;
+      font-size: clamp(0.95rem, 4.2vw, 1.15rem);
+      line-height: 1.4;
+    }
+
+    .home-hero-content__description p {
+      margin: 0;
+    }
+
+    .home-hero-content__actions {
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 1.4rem;
+    }
+
     .home-hero-content__button {
-      flex: 1 1 11rem;
+      justify-content: center;
+      gap: 0.65rem;
+      width: 100%;
+      min-height: 3.5rem;
+      padding: 0.85rem 1rem;
+      border-width: 2px;
+      border-radius: 0.7rem;
+      font-size: clamp(0.72rem, 3.3vw, 0.9rem);
+      line-height: 1.2;
+    }
+
+    .home-hero-content__button::after {
+      content: '→';
+      font-size: 1.35em;
+      line-height: 0.75;
+    }
+
+    .home-hero__benefits {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0;
+      align-self: stretch;
+      width: 100%;
+      margin: 1.65rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .home-hero__benefits li {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      min-width: 0;
+      padding-inline: 0.3rem;
+      text-align: center;
+      font-size: clamp(0.58rem, 2.7vw, 0.75rem);
+      font-weight: 600;
+      line-height: 1.2;
+      overflow-wrap: anywhere;
+    }
+
+    .home-hero__benefits li + li {
+      border-inline-start: 1px solid #d3a1b1;
+    }
+
+    .home-hero__benefits svg {
+      flex: none;
+      width: 1.7rem;
+      height: 1.7rem;
+      fill: none;
+      stroke: var(--home-hero-button-background);
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
   }
 {% endstylesheet %}
@@ -242,6 +414,10 @@
     { "type": "url", "id": "primary_link", "label": "t:settings.link" },
     { "type": "text", "id": "secondary_label", "label": "t:settings.label", "default": "View jewellery" },
     { "type": "url", "id": "secondary_link", "label": "t:settings.link" },
+    { "type": "header", "content": "Mobile benefits" },
+    { "type": "text", "id": "natural_benefit", "label": "Natural benefit", "default": "100% Natural" },
+    { "type": "text", "id": "craft_benefit", "label": "Craft benefit", "default": "Handcrafted Jewellery" },
+    { "type": "text", "id": "shipping_benefit", "label": "Shipping benefit", "default": "Free Shipping above Rs. 999" },
     {
       "type": "range",
       "id": "max_width",
