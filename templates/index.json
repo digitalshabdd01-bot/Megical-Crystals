@@ -25,7 +25,7 @@
         "shipping_benefit": "Free Shipping above Rs. 999",
         "max_width": 720,
         "media_type": "image",
-        "image": "shopify://shop_images/Home_hero_section_banner_laptop.png",
+        "image": "shopify://shop_images/hero-section-image.png",
         "image_alt": "Natural crystals, gemstones and jewellery",
         "mobile_media_type": "image",
         "mobile_image": "",
