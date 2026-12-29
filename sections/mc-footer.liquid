@@ -1,0 +1,736 @@
+
+<footer
+  class="mc-footer"
+  style="
+    --mcf-bg: {{ section.settings.background }};
+    --mcf-text: {{ section.settings.text_color }};
+    --mcf-heading: {{ section.settings.heading_color }};
+    --mcf-accent: {{ section.settings.accent_color }};
+    --mcf-border: {{ section.settings.border_color }};
+    --mcf-width: {{ section.settings.max_width }}px;
+    --mcf-padding: {{ section.settings.padding_top }}px;
+    --mcf-logo-width: {{ section.settings.logo_width }}px;
+  "
+>
+  <div class="mc-footer__container">
+
+    <div class="mc-footer__grid">
+
+      <!-- Column 1: Brand -->
+
+      <div class="mc-footer__brand">
+
+        <a
+          href="{{ routes.root_url }}"
+          class="mc-footer__logo"
+        >
+          {% if section.settings.logo != blank %}
+
+            {{
+              section.settings.logo
+              | image_url: width: 600
+              | image_tag:
+                loading: 'lazy',
+                widths: '150, 200, 300, 400, 600',
+                alt: shop.name
+            }}
+
+          {% else %}
+
+            <h3>{{ shop.name | escape }}</h3>
+
+          {% endif %}
+        </a>
+
+        <div class="mc-footer__description">
+          {{ section.settings.about_text }}
+        </div>
+
+        <div class="mc-footer__socials">
+
+          {% if section.settings.facebook != blank %}
+            <a
+              href="{{ section.settings.facebook }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M14 21v-8h3l.5-3H14V8c0-.9.3-1.5 1.6-1.5H18V3.8c-.4-.1-1.5-.3-2.8-.3C12.5 3.5 11 5.2 11 8.3V10H8v3h3v8h3z"/>
+              </svg>
+            </a>
+          {% endif %}
+
+          {% if section.settings.instagram != blank %}
+            <a
+              href="{{ section.settings.instagram }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                aria-hidden="true"
+              >
+                <rect
+                  x="3"
+                  y="3"
+                  width="18"
+                  height="18"
+                  rx="5"
+                />
+                <circle cx="12" cy="12" r="4"/>
+                <circle
+                  cx="17.5"
+                  cy="6.5"
+                  r="1"
+                  fill="currentColor"
+                  stroke="none"
+                />
+              </svg>
+            </a>
+          {% endif %}
+
+          {% if section.settings.youtube != blank %}
+            <a
+              href="{{ section.settings.youtube }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="YouTube"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path d="M21.6 7.2a3 3 0 0 0-2.1-2.1C17.6 4.6 12 4.6 12 4.6s-5.6 0-7.5.5a3 3 0 0 0-2.1 2.1C2 9.1 2 12 2 12s0 2.9.4 4.8a3 3 0 0 0 2.1 2.1c1.9.5 7.5.5 7.5.5s5.6 0 7.5-.5a3 3 0 0 0 2.1-2.1c.4-1.9.4-4.8.4-4.8s0-2.9-.4-4.8zM10 15.4V8.6l6 3.4z"/>
+              </svg>
+            </a>
+          {% endif %}
+
+        </div>
+
+      </div>
+
+      <!-- Column 2: Categories -->
+
+      <div class="mc-footer__column">
+
+        <h5 class="mc-footer__heading">
+          {{ section.settings.categories_heading | escape }}
+        </h5>
+
+        <ul class="mc-footer__links">
+
+          {% if section.settings.categories_menu != blank %}
+
+            {% for link in section.settings.categories_menu.links %}
+              <li>
+                <a href="{{ link.url }}">
+                  {{ link.title | escape }}
+                </a>
+              </li>
+            {% endfor %}
+
+          {% else %}
+
+            {% for collection in collections limit: 6 %}
+              <li>
+                <a href="{{ collection.url }}">
+                  {{ collection.title | escape }}
+                </a>
+              </li>
+            {% endfor %}
+
+          {% endif %}
+
+        </ul>
+
+      </div>
+
+      <!-- Column 3: Customer Support -->
+
+      <div class="mc-footer__column">
+
+        <h5 class="mc-footer__heading">
+          {{ section.settings.support_heading | escape }}
+        </h5>
+
+        <ul class="mc-footer__links">
+
+          {% if section.settings.support_menu != blank %}
+
+            {% for link in section.settings.support_menu.links %}
+              <li>
+                <a href="{{ link.url }}">
+                  {{ link.title | escape }}
+                </a>
+              </li>
+            {% endfor %}
+
+          {% else %}
+
+            {% for policy in shop.policies %}
+              {% if policy != blank %}
+                <li>
+                  <a href="{{ policy.url }}">
+                    {{ policy.title | escape }}
+                  </a>
+                </li>
+              {% endif %}
+            {% endfor %}
+
+            {% if section.settings.contact_link != blank %}
+              <li>
+                <a href="{{ section.settings.contact_link }}">
+                  Contact Us
+                </a>
+              </li>
+            {% endif %}
+
+          {% endif %}
+
+        </ul>
+
+      </div>
+
+      <!-- Column 4: Store Locations -->
+
+      <div class="mc-footer__column mc-footer__contact">
+
+        <h5 class="mc-footer__heading">
+          {{ section.settings.contact_heading | escape }}
+        </h5>
+
+        {% for block in section.blocks %}
+
+          {% case block.type %}
+
+            {% when 'store_location' %}
+
+              <div
+                class="mc-footer__location"
+                {{ block.shopify_attributes }}
+              >
+
+                {% if block.settings.title != blank %}
+                  <h6 class="mc-footer__location-title">
+                    {{ block.settings.title | escape }}
+                  </h6>
+                {% endif %}
+
+                <div class="mc-footer__address">
+                  {{ block.settings.address }}
+                </div>
+
+              </div>
+
+          {% endcase %}
+
+        {% endfor %}
+
+        {% if section.settings.phone != blank %}
+
+          <div class="mc-footer__phone">
+
+            <p class="mc-footer__location-title">
+              Customer Care
+            </p>
+
+            {% assign phone_number = section.settings.phone
+              | remove: ' '
+              | remove: '-'
+              | remove: '('
+              | remove: ')'
+            %}
+
+            <a href="tel:{{ phone_number | escape }}">
+              {{ section.settings.phone | escape }}
+            </a>
+
+          </div>
+
+        {% endif %}
+
+      </div>
+
+    </div>
+
+    <!-- Copyright -->
+
+    <div class="mc-footer__bottom">
+
+      <p>
+        &copy; {{ 'now' | date: '%Y' }}
+        {{ shop.name | escape }}.
+        All rights reserved.
+      </p>
+
+    </div>
+
+  </div>
+
+</footer>
+
+{% stylesheet %}
+
+  .mc-footer {
+    width: 100%;
+    padding: var(--mcf-padding) 24px 0;
+    background: var(--mcf-bg);
+    color: var(--mcf-text);
+    font-family: var(--font-body--family, inherit);
+    box-sizing: border-box;
+  }
+
+  .mc-footer *,
+  .mc-footer *::before,
+  .mc-footer *::after {
+    box-sizing: border-box;
+  }
+
+  .mc-footer__container {
+    width: 100%;
+    max-width: var(--mcf-width);
+    margin: 0 auto;
+  }
+
+  .mc-footer__grid {
+    display: grid;
+    grid-template-columns:
+      minmax(0, 1.15fr)
+      minmax(0, 0.85fr)
+      minmax(0, 1fr)
+      minmax(0, 1.3fr);
+    align-items: start;
+    gap: 40px;
+    padding-bottom: 30px;
+  }
+
+  .mc-footer__brand {
+    padding-right: 28px;
+    border-right: 1px solid var(--mcf-border);
+  }
+
+  .mc-footer__logo {
+    display: inline-block;
+    margin-bottom: 18px;
+    text-decoration: none;
+    color: var(--mcf-accent);
+  }
+
+  .mc-footer__logo img {
+    display: block;
+    width: var(--mcf-logo-width);
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .mc-footer__logo h3 {
+    font-family: inherit;
+    color: var(--mcf-accent);
+    margin: 0;
+  }
+
+  .mc-footer__heading {
+    margin: 0 0 18px;
+    font-family: inherit;
+    font-size: var(--font-h5--size, 18px);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--mcf-heading);
+  }
+
+  .mc-footer__description,
+  .mc-footer__address,
+  .mc-footer__links,
+  .mc-footer__phone {
+    font-family: inherit;
+    font-size: var(--font-paragraph--size, 16px);
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--mcf-text);
+  }
+
+  .mc-footer__description p,
+  .mc-footer__address p,
+  .mc-footer__phone p {
+    margin: 0;
+    font-family: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+
+  .mc-footer__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mc-footer a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    overflow-wrap: anywhere;
+  }
+
+  .mc-footer__links a:hover,
+  .mc-footer__phone a:hover {
+    color: var(--mcf-accent);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .mc-footer a:focus-visible {
+    outline: 2px solid var(--mcf-accent);
+    outline-offset: 4px;
+  }
+
+  .mc-footer__socials {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .mc-footer__socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid var(--mcf-accent);
+    border-radius: 50%;
+    color: var(--mcf-accent);
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .mc-footer__socials a:hover {
+    background: var(--mcf-accent);
+    color: #ffffff;
+  }
+
+  .mc-footer__socials svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+
+  .mc-footer__location {
+    margin-bottom: 18px;
+  }
+
+  .mc-footer__location-title,
+  .mc-footer__phone .mc-footer__location-title {
+    margin: 0 0 5px;
+    font-family: inherit;
+    font-size: var(--font-paragraph--size, 16px);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--mcf-accent);
+  }
+
+  .mc-footer__bottom {
+    border-top: 1px solid var(--mcf-border);
+    padding: 16px 0;
+    text-align: center;
+  }
+
+  .mc-footer__bottom p {
+    margin: 0;
+    font-family: inherit;
+    font-size: var(--font-paragraph--size, 16px);
+    line-height: 1.5;
+    color: var(--mcf-text);
+  }
+
+  /* Small laptop */
+
+  @media screen and (max-width: 1199px) {
+
+    .mc-footer__grid {
+      gap: 24px;
+    }
+
+    .mc-footer__brand {
+      padding-right: 20px;
+    }
+
+  }
+
+  /* Tablet */
+
+  @media screen and (max-width: 989px) {
+
+    .mc-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px;
+    }
+
+    .mc-footer__brand {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+  }
+
+  /* Mobile */
+
+  @media screen and (max-width: 749px) {
+
+    .mc-footer {
+      padding: 30px 18px 0;
+    }
+
+    .mc-footer__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 18px;
+    }
+
+    .mc-footer__brand,
+    .mc-footer__contact {
+      grid-column: 1 / -1;
+    }
+
+    .mc-footer__heading {
+      margin-bottom: 12px;
+    }
+
+    .mc-footer__links {
+      gap: 10px;
+    }
+
+    .mc-footer__logo img {
+      max-width: 160px;
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+
+    .mc-footer a {
+      transition: none;
+    }
+
+  }
+
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Magical Crystals Footer",
+  "tag": "section",
+  "class": "mc-footer-section",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Brand information"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Footer logo"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "Logo width",
+      "min": 80,
+      "max": 280,
+      "step": 10,
+      "unit": "px",
+      "default": 180
+    },
+    {
+      "type": "richtext",
+      "id": "about_text",
+      "label": "About us",
+      "default": "<p>Magical Crystals: We are wholesalers, manufacturers and exporters of healing crystals, jewellery, precious and semi-precious stones.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Footer menus"
+    },
+    {
+      "type": "text",
+      "id": "categories_heading",
+      "label": "Categories heading",
+      "default": "Categories"
+    },
+    {
+      "type": "link_list",
+      "id": "categories_menu",
+      "label": "Categories menu"
+    },
+    {
+      "type": "text",
+      "id": "support_heading",
+      "label": "Support heading",
+      "default": "Customer Support"
+    },
+    {
+      "type": "link_list",
+      "id": "support_menu",
+      "label": "Support menu"
+    },
+    {
+      "type": "url",
+      "id": "contact_link",
+      "label": "Contact page"
+    },
+    {
+      "type": "header",
+      "content": "Contact information"
+    },
+    {
+      "type": "text",
+      "id": "contact_heading",
+      "label": "Contact heading",
+      "default": "Visit Our Stores"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Customer care number",
+      "default": "+91 8766231726"
+    },
+    {
+      "type": "header",
+      "content": "Social links"
+    },
+    {
+      "type": "url",
+      "id": "facebook",
+      "label": "Facebook URL"
+    },
+    {
+      "type": "url",
+      "id": "instagram",
+      "label": "Instagram URL"
+    },
+    {
+      "type": "url",
+      "id": "youtube",
+      "label": "YouTube URL"
+    },
+    {
+      "type": "header",
+      "content": "Footer colors"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background color",
+      "default": "#F6E8EC"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#51434A"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Heading color",
+      "default": "#38242F"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent color",
+      "default": "#A72C69"
+    },
+    {
+      "type": "color",
+      "id": "border_color",
+      "label": "Border color",
+      "default": "#D8BCC8"
+    },
+    {
+      "type": "header",
+      "content": "Footer layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum width",
+      "min": 1000,
+      "max": 1600,
+      "step": 50,
+      "unit": "px",
+      "default": 1400
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "blocks": [
+    {
+      "type": "store_location",
+      "name": "Store location",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Store name",
+          "default": "Store location"
+        },
+        {
+          "type": "richtext",
+          "id": "address",
+          "label": "Store address",
+          "default": "<p>Enter store address</p>"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [
+    {
+      "name": "Magical Crystals Footer",
+      "blocks": [
+        {
+          "type": "store_location",
+          "settings": {
+            "title": "Gurugram – Sector 28",
+            "address": "<p>LG-53, MGF Metropolis Mall, Sector 28, Gurugram 122001</p>"
+          }
+        },
+        {
+          "type": "store_location",
+          "settings": {
+            "title": "Gurugram – Sector 66",
+            "address": "<p>Shop No. 82, AIPL Joystreet, Sector 66, Gurugram 122101</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
