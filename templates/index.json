@@ -46,18 +46,18 @@
         "collections": [],
         "collection_limit": 6,
         "placeholder_label": "Collection name",
-        "image_ratio": "4 / 3",
-        "image_fit": "contain",
+        "image_ratio": "16 / 9",
+        "image_fit": "cover",
         "image_background": "#F8F2F4",
         "background": "#FBF7F0",
         "card_background": "#F0E8DC",
         "text_color": "#24201E",
         "accent_color": "#C68DA5",
         "card_radius": 10,
-        "card_gap": 16,
+        "card_gap": 12,
         "max_width": 1400,
-        "padding_top": 32,
-        "padding_bottom": 40
+        "padding_top": 20,
+        "padding_bottom": 24
       }
     }
   },

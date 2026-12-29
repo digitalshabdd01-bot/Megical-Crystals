@@ -20,6 +20,8 @@
     --mc-bottom: {{ section.settings.padding_bottom }}px;
     --mc-radius: {{ section.settings.card_radius }}px;
     --mc-gap: {{ section.settings.card_gap }}px;
+    --mc-ratio: {{ section.settings.image_ratio }};
+    --mc-fit: {{ section.settings.image_fit }};
   "
 >
 
@@ -143,7 +145,6 @@
     width: 100%;
     max-width: var(--mc-width);
     margin: 0 auto;
-    box-sizing: border-box;
   }
 
   .mc-shop-type__heading {
@@ -178,13 +179,11 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--mc-gap);
     align-items: stretch;
-    width: 100%;
   }
 
   .mc-shop-type__card {
     display: flex;
     flex-direction: column;
-    width: 100%;
     min-width: 0;
     height: 100%;
     overflow: hidden;
@@ -204,7 +203,7 @@
 
   .mc-shop-type__card:focus-visible {
     outline: 2px solid var(--mc-text);
-    outline-offset: 3px;
+    outline-offset: 4px;
   }
 
   .mc-shop-type__image {
@@ -212,31 +211,26 @@
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: var(--mc-ratio);
     overflow: hidden;
     background: var(--mc-image-bg);
     flex-shrink: 0;
   }
 
   .mc-shop-type__image .mc-shop-type__photo {
-    position: absolute;
-    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
     max-width: 100%;
     max-height: 100%;
-    object-fit: contain;
+    object-fit: var(--mc-fit);
     object-position: center;
     margin: 0;
     padding: 0;
-    border: 0;
     transform: none;
   }
 
   .mc-shop-type__placeholder {
-    position: absolute;
-    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
@@ -252,7 +246,6 @@
     flex: 1;
     align-items: center;
     justify-content: center;
-    width: 100%;
     min-height: 52px;
     padding: 12px 10px;
     font-family: var(--font-heading--family, inherit);
@@ -260,11 +253,12 @@
     font-weight: 600;
     line-height: 1.35;
     color: var(--mc-text);
-    background: var(--mc-card-bg);
     text-align: center;
     overflow-wrap: anywhere;
     box-sizing: border-box;
   }
+
+  /* Tablet responsiveness */
 
   @media screen and (max-width: 989px) {
 
@@ -288,9 +282,8 @@
     }
 
     .mc-shop-type__image {
-      width: 100%;
       height: auto;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: var(--mc-ratio);
     }
 
     .mc-shop-type__title {
@@ -300,6 +293,8 @@
     }
 
   }
+
+  /* Mobile responsiveness */
 
   @media screen and (max-width: 749px) {
 
@@ -329,13 +324,13 @@
     .mc-shop-type__image {
       width: 100%;
       height: auto;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
     }
 
     .mc-shop-type__image .mc-shop-type__photo {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: var(--mc-fit);
       object-position: center;
     }
 
@@ -350,6 +345,8 @@
     }
 
   }
+
+  /* Small mobile devices */
 
   @media screen and (max-width: 375px) {
 
@@ -372,7 +369,6 @@
 
     .mc-shop-type__title {
       font-size: 13px;
-      min-height: 40px;
       padding: 9px 5px;
     }
 
@@ -424,6 +420,56 @@
     },
     {
       "type": "header",
+      "content": "Image settings"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Desktop and tablet image ratio",
+      "options": [
+        {
+          "value": "1 / 1",
+          "label": "Square"
+        },
+        {
+          "value": "4 / 3",
+          "label": "Standard landscape"
+        },
+        {
+          "value": "3 / 2",
+          "label": "Wide landscape"
+        },
+        {
+          "value": "16 / 9",
+          "label": "Extra wide"
+        }
+      ],
+      "default": "4 / 3"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Image display mode",
+      "options": [
+        {
+          "value": "contain",
+          "label": "Show full image"
+        },
+        {
+          "value": "cover",
+          "label": "Fill card (may crop image)"
+        }
+      ],
+      "default": "contain"
+    },
+    {
+      "type": "color",
+      "id": "image_background",
+      "label": "Image background color",
+      "default": "#F8F2F4"
+    },
+    {
+      "type": "header",
       "content": "Section colors"
     },
     {
@@ -431,12 +477,6 @@
       "id": "background",
       "label": "Section background",
       "default": "#FBF7F0"
-    },
-    {
-      "type": "color",
-      "id": "image_background",
-      "label": "Image background",
-      "default": "#F8F2F4"
     },
     {
       "type": "color",
