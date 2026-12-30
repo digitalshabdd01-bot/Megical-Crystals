@@ -11,6 +11,7 @@
   "sections": {
     "main": {
       "type": "main-page",
+      "disabled": true,
       "blocks": {
         "title": {
           "type": "text",
@@ -79,32 +80,11 @@
         "contact_form_UwiCkQ": {
           "type": "contact-form",
           "settings": {
-            "width": "custom",
-            "custom_width": 50,
-            "width_mobile": "custom",
-            "custom_width_mobile": 100,
-            "input_style": "default",
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {
-            "submit-button": {
-              "type": "contact-form-submit-button",
-              "static": true,
-              "settings": {
-                "label": "Submit",
-                "style_class": "button",
-                "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
-            }
-          },
-          "block_order": []
+            "whatsapp_url": "https://wa.me/918766231726",
+            "store_one_map": "https://www.google.com/maps/search/?api=1&query=MGF+Metropolis+Mall+Sector+28+Gurugram",
+            "store_two_map": "https://www.google.com/maps/search/?api=1&query=AIPL+Joy+Street+Sector+66+Gurugram",
+            "help_link": "/collections/all"
+          }
         }
       },
       "block_order": [
@@ -120,7 +100,7 @@
         "horizontal_alignment_flex_direction_column": "center",
         "vertical_alignment_flex_direction_column": "center",
         "gap": 32,
-        "section_width": "page-width",
+        "section_width": "full-width",
         "section_height_custom": 50,
         "background_media": "none",
         "background_color": "{{ settings.color_palette.background }}",
@@ -134,8 +114,8 @@
         "overlay_color": "#00000026",
         "overlay_style": "solid",
         "gradient_direction": "to top",
-        "padding-block-start": 32,
-        "padding-block-end": 84
+        "padding-block-start": 0,
+        "padding-block-end": 0
       }
     }
   },
