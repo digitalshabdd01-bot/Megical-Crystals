@@ -48,21 +48,64 @@
         "placeholder_label": "Collection name",
         "image_ratio": "16 / 9",
         "image_fit": "cover",
-        "image_background": "#F8F2F4",
-        "background": "#FBF7F0",
-        "card_background": "#F0E8DC",
-        "text_color": "#24201E",
-        "accent_color": "#C68DA5",
+        "image_background": "#f8f2f4",
+        "background": "#fbf7f0",
+        "card_background": "#f0e8dc",
+        "text_color": "#24201e",
+        "accent_color": "#c68da5",
         "card_radius": 10,
         "card_gap": 12,
         "max_width": 1400,
         "padding_top": 20,
         "padding_bottom": 24
       }
+    },
+    "mc_gemstone_about_dMejHW": {
+      "type": "mc-gemstone-about",
+      "name": "Gemstone & About Us",
+      "settings": {
+        "banner_image": "shopify://shop_images/34ad4727-b250-48c6-9e16-80648a3d4b95.png",
+        "banner_heading": "Gemstone",
+        "button_text": "Buy Gemstones",
+        "button_url": "/collections/gemstones",
+        "banner_height": 240,
+        "banner_background": "#f6e8ec",
+        "button_background": "#a72c69",
+        "button_text_color": "#ffffff",
+        "about_image": "shopify://shop_images/5917492c-68df-4a72-88dc-0f024269c6c4.png",
+        "about_heading": "About Us",
+        "about_description": "<p>Magical Crystals: We are wholesalers, manufacturers, and exporters of healing crystals, jewellery, precious and semi-precious stones.</p>",
+        "about_image_height": 160,
+        "about_background": "#ffffff",
+        "divider_color": "#d8bcc8",
+        "text_color": "#24201e",
+        "max_width": 1400
+      }
+    },
+    "collection_banner_teTapV": {
+      "type": "collection-banner",
+      "name": "Collection banner",
+      "settings": {
+        "image": "shopify://shop_images/dc4e857f-3035-4811-8ad6-0fac76c4d939.png",
+        "image_alt": "Natural crystals displayed on shelves",
+        "heading": "Natural forms,\nlasting beauty",
+        "button_label": "Explore the collection",
+        "button_link": "",
+        "content_position": "left",
+        "height": 460,
+        "mobile_height": 260,
+        "text_color": "#ffffff",
+        "button_background": "#bd075d",
+        "button_text_color": "#ffffff",
+        "overlay_color": "#000000",
+        "overlay_opacity": 0
+      }
     }
   },
   "order": [
     "hero_jVaWmY",
-    "shop_by_type_fP9zhb"
+    "shop_by_type_fP9zhb",
+    "mc_gemstone_about_dMejHW",
+    "collection_banner_teTapV"
   ]
 }
