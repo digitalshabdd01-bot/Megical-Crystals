@@ -1,0 +1,149 @@
+{% comment %}
+  Shipping policy page content. The theme layout supplies the shared header and footer.
+  @example
+  Rendered by the existing shipping-policy page template.
+{% endcomment %}
+
+<section class="mc-shipping" id="mc-shipping-{{ section.id }}">
+  <div class="mc-shipping__hero">
+    {% if section.settings.hero_image != blank %}
+      {{ section.settings.hero_image | image_url: width: 2200 | image_tag: class: 'mc-shipping__hero-image', loading: 'eager', fetchpriority: 'high', widths: '750, 1100, 1500, 2200', sizes: '100vw', alt: '' }}
+    {% else %}
+      <img class="mc-shipping__hero-image" src="{{ 'mc-contact-hero.png' | asset_url }}" width="1768" height="898" alt="" loading="eager">
+    {% endif %}
+    <div class="mc-shipping__wrap mc-shipping__hero-content">
+      {% if section.settings.eyebrow != blank %}<p class="mc-shipping__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <h1>{{ section.settings.heading | escape }}</h1>
+      {% if section.settings.intro != blank %}<p class="mc-shipping__intro">{{ section.settings.intro | escape }}</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="mc-shipping__wrap mc-shipping__content">
+    <div class="mc-shipping__cards">
+      <div class="mc-shipping__card">
+        <span class="mc-shipping__card-icon" aria-hidden="true">{% render 'mc-shipping-icon', icon: 'truck' %}</span>
+        <div class="mc-shipping__card-copy">
+          <h2>{{ section.settings.india_title | escape }}</h2>
+          <div class="mc-shipping__rte">{{ section.settings.india_text }}</div>
+        </div>
+      </div>
+      <div class="mc-shipping__card">
+        <span class="mc-shipping__card-icon" aria-hidden="true">{% render 'mc-shipping-icon', icon: 'plane' %}</span>
+        <div class="mc-shipping__card-copy">
+          <h2>{{ section.settings.international_title | escape }}</h2>
+          <div class="mc-shipping__rte">{{ section.settings.international_text }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mc-shipping__faq-heading">
+      {% if section.settings.faq_eyebrow != blank %}<p class="mc-shipping__eyebrow">{{ section.settings.faq_eyebrow | escape }}</p>{% endif %}
+      <h2>{{ section.settings.faq_heading | escape }}</h2>
+      {% if section.settings.faq_intro != blank %}<p>{{ section.settings.faq_intro | escape }}</p>{% endif %}
+    </div>
+
+    <div class="mc-shipping__faqs">
+      {% for block in section.blocks %}
+        {% if block.type == 'faq' %}
+          <details class="mc-shipping__faq" {% if forloop.first and section.settings.open_first_faq %}open{% endif %} {{ block.shopify_attributes }}>
+            <summary>
+              <span class="mc-shipping__faq-icon" aria-hidden="true">{% render 'mc-shipping-icon', icon: block.settings.icon %}</span>
+              <span class="mc-shipping__question">{{ block.settings.question | escape }}</span>
+              <span class="mc-shipping__toggle" aria-hidden="true"></span>
+            </summary>
+            <div class="mc-shipping__answer mc-shipping__rte">{{ block.settings.answer }}</div>
+          </details>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if section.settings.disclaimer != blank %}
+      <div class="mc-shipping__disclaimer">
+        <span aria-hidden="true">{% render 'mc-shipping-icon', icon: 'info' %}</span>
+        <div class="mc-shipping__rte">{{ section.settings.disclaimer }}</div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+{% stylesheet %}
+  .mc-shipping{--mc-shipping-accent:#bd075d;--mc-shipping-plum:#650d45;--mc-shipping-border:#ead2dc;--mc-shipping-ink:#21191d;color:var(--mc-shipping-ink);background:#fffaf8;font-family:var(--font-body--family)}
+  .mc-shipping *{box-sizing:border-box}
+  .mc-shipping__wrap{width:min(1120px,calc(100% - 48px));margin-inline:auto}
+  .mc-shipping__hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:330px;overflow:hidden;background:#f6e9e2}
+  .mc-shipping__hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-1}
+  .mc-shipping__hero-content{padding-block:55px}
+  .mc-shipping__hero-content>*{max-width:490px}
+  .mc-shipping__eyebrow{margin:0;color:var(--mc-shipping-plum);font-size:13px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+  .mc-shipping__hero .mc-shipping__eyebrow:before,.mc-shipping__hero .mc-shipping__eyebrow:after,.mc-shipping__faq-heading .mc-shipping__eyebrow:before,.mc-shipping__faq-heading .mc-shipping__eyebrow:after{content:'';display:inline-block;width:35px;height:1px;margin:0 10px 4px;background:var(--mc-shipping-accent)}
+  .mc-shipping__hero .mc-shipping__eyebrow:before{margin-inline-start:0}
+  .mc-shipping h1,.mc-shipping h2{font-family:inherit;letter-spacing:-.035em;line-height:1.12}
+  .mc-shipping__hero h1{font-size:clamp(42px,5vw,68px);margin:20px 0 14px}
+  .mc-shipping__intro{font-size:17px;line-height:1.5;margin:0}
+  .mc-shipping__content{padding-block:34px 38px}
+  .mc-shipping__cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .mc-shipping__card{display:flex;align-items:center;gap:24px;min-width:0;min-height:140px;padding:26px 30px;border:1px solid var(--mc-shipping-border);border-radius:12px;background:#fffaf9}
+  .mc-shipping__card-icon{display:grid;place-items:center;flex:none;width:75px;height:75px;border-radius:50%;background:#fae8ef;color:var(--mc-shipping-accent)}
+  .mc-shipping__card-icon svg{width:40px;height:40px}
+  .mc-shipping__card-copy{min-width:0;border-inline-start:1px solid var(--mc-shipping-accent);padding-inline-start:24px}
+  .mc-shipping__card h2{font-size:24px;margin:0 0 7px}
+  .mc-shipping__rte{line-height:1.55;overflow-wrap:anywhere}
+  .mc-shipping__rte p{margin:0}
+  .mc-shipping__rte p+p{margin-top:10px}
+  .mc-shipping__rte a{color:var(--mc-shipping-plum);text-underline-offset:2px}
+  .mc-shipping__faq-heading{text-align:center;padding:38px 0 23px}
+  .mc-shipping__faq-heading h2{font-size:clamp(30px,3.5vw,42px);margin:12px 0 5px}
+  .mc-shipping__faq-heading>p:last-child{margin:0}
+  .mc-shipping__faqs{display:grid;gap:10px}
+  .mc-shipping__faq{border:1px solid var(--mc-shipping-border);border-radius:10px;overflow:hidden;background:#fffdfc}
+  .mc-shipping__faq[open]{background:#fff7f8}
+  .mc-shipping__faq summary{display:flex;align-items:center;gap:15px;min-height:60px;padding:10px 24px;cursor:pointer;list-style:none}
+  .mc-shipping__faq summary::-webkit-details-marker{display:none}
+  .mc-shipping__faq summary:focus-visible{outline:2px solid var(--mc-shipping-accent);outline-offset:-3px}
+  .mc-shipping__faq-icon{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:50%;background:#fae8ef;color:var(--mc-shipping-accent)}
+  .mc-shipping__faq-icon svg{width:21px;height:21px}
+  .mc-shipping__question{flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.35}
+  .mc-shipping__faq[open] .mc-shipping__question{color:var(--mc-shipping-plum)}
+  .mc-shipping__toggle{position:relative;flex:none;width:16px;height:16px;color:var(--mc-shipping-accent)}
+  .mc-shipping__toggle:before,.mc-shipping__toggle:after{content:'';position:absolute;top:7px;left:1px;width:14px;height:2px;background:currentColor}
+  .mc-shipping__toggle:after{transform:rotate(90deg)}
+  .mc-shipping__faq[open] .mc-shipping__toggle:after{display:none}
+  .mc-shipping__answer{border-top:1px solid #f0dce3;padding:15px 26px 20px 74px}
+  .mc-shipping__disclaimer{display:flex;align-items:center;gap:24px;margin-top:26px;padding:18px 28px;border-radius:12px;background:#f9e9ee}
+  .mc-shipping__disclaimer>span{display:grid;place-items:center;flex:none;width:50px;height:50px;color:var(--mc-shipping-accent);border-inline-end:1px solid var(--mc-shipping-accent);padding-inline-end:16px}
+  .mc-shipping__disclaimer svg{width:28px;height:28px}
+  @media(max-width:800px){.mc-shipping__cards{grid-template-columns:1fr}.mc-shipping__hero{min-height:310px}.mc-shipping__hero-content>*{max-width:55%}}
+  @media(max-width:600px){.mc-shipping__wrap{width:min(100% - 32px,500px)}.mc-shipping__hero{min-height:430px;align-items:flex-start}.mc-shipping__hero-image{height:58%;top:auto;object-position:right center}.mc-shipping__hero-content{padding-block:32px 240px}.mc-shipping__hero-content>*{max-width:100%}.mc-shipping__hero h1{font-size:44px}.mc-shipping__intro{font-size:15px}.mc-shipping__card{padding:18px;gap:14px}.mc-shipping__card-icon{width:55px;height:55px}.mc-shipping__card-icon svg{width:30px;height:30px}.mc-shipping__card-copy{padding-inline-start:14px}.mc-shipping__card h2{font-size:20px}.mc-shipping__faq-heading{padding-block:33px 18px}.mc-shipping__faq summary{padding-inline:14px}.mc-shipping__question{font-size:15px}.mc-shipping__answer{padding:13px 16px 18px 63px}.mc-shipping__disclaimer{padding:15px;gap:14px}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "MC Shipping Policy",
+  "settings": [
+    {"type":"header","content":"Hero"},
+    {"type":"image_picker","id":"hero_image","label":"Hero image"},
+    {"type":"text","id":"eyebrow","label":"Small heading","default":"Delivery & Shipping"},
+    {"type":"text","id":"heading","label":"Page heading","default":"Shipping Policy"},
+    {"type":"textarea","id":"intro","label":"Introduction","default":"Everything you need to know about our shipping options, delivery timelines and more."},
+    {"type":"header","content":"Shipping information"},
+    {"type":"text","id":"india_title","label":"India heading","default":"Shipping in India"},
+    {"type":"richtext","id":"india_text","label":"India shipping details","default":"<p>Flat shipping of Rs. 100 on all orders below Rs. 999. Free delivery on orders above Rs. 999 within India.</p>"},
+    {"type":"text","id":"international_title","label":"International heading","default":"International Shipping"},
+    {"type":"richtext","id":"international_text","label":"International shipping details","default":"<p>Shipping varies by shipment size and destination country. Contact <a href=\"mailto:magicalcrystals.uk@gmail.com\">magicalcrystals.uk@gmail.com</a> for details.</p>"},
+    {"type":"header","content":"Frequently asked questions"},
+    {"type":"text","id":"faq_eyebrow","label":"Small heading","default":"Shipping FAQs"},
+    {"type":"text","id":"faq_heading","label":"FAQ heading","default":"Frequently Asked Questions"},
+    {"type":"text","id":"faq_intro","label":"FAQ description","default":"Quick answers to common shipping queries."},
+    {"type":"checkbox","id":"open_first_faq","label":"Open first answer by default","default":true},
+    {"type":"richtext","id":"disclaimer","label":"Shipping disclaimer","default":"<p>We use third-party service providers for shipping and delivery. While we cannot guarantee their service, if you face any difficulty, please contact <a href=\"mailto:magicalcrystals.uk@gmail.com\">magicalcrystals.uk@gmail.com</a> and we will assist you with your shipment.</p>"}
+  ],
+  "blocks": [
+    {"type":"faq","name":"Shipping FAQ","settings":[
+      {"type":"select","id":"icon","label":"Icon","options":[{"value":"box","label":"Box"},{"value":"shield","label":"Shield"},{"value":"pin","label":"Location pin"},{"value":"coins","label":"Coins"},{"value":"globe","label":"Globe"}],"default":"box"},
+      {"type":"text","id":"question","label":"Question","default":"Shipping question"},
+      {"type":"richtext","id":"answer","label":"Answer","default":"<p>Add your answer here.</p>"}
+    ]}
+  ],
+  "presets": [{"name":"MC Shipping Policy"}]
+}
+{% endschema %}

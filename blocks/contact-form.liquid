@@ -4,6 +4,67 @@
   the theme editor; bundled assets provide the initial presentation.
 {% endcomment %}
 
+<script>
+  (() => {
+    const blockId = {{ block.id | json }};
+    const formId = `ContactForm-${blockId}`;
+    const scrollKey = `mc-contact-scroll-${blockId}`;
+    let savedY = null;
+
+    try {
+      savedY = sessionStorage.getItem(scrollKey);
+    } catch (_) {
+      // The form still works if storage is unavailable.
+    }
+
+    const url = new URL(window.location.href);
+    const submittedSuccessfully = url.searchParams.get('contact_posted') === 'true';
+    const previousScrollRestoration = history.scrollRestoration;
+
+    if (savedY !== null) {
+      if (submittedSuccessfully) {
+        history.scrollRestoration = 'manual';
+        url.searchParams.delete('contact_posted');
+        url.hash = '';
+        history.replaceState(history.state, '', url.pathname + url.search);
+      }
+
+      const restorePosition = () => {
+        const contactPage = document.getElementById(`mc-contact-${blockId}`);
+        const successVisible = submittedSuccessfully || contactPage?.querySelector('.mc-contact__success-popup');
+
+        if (!successVisible) {
+          try { sessionStorage.removeItem(scrollKey); } catch (_) {}
+          return;
+        }
+
+        const page = document.documentElement;
+        const previousScrollBehavior = page.style.scrollBehavior;
+        page.style.scrollBehavior = 'auto';
+        window.scrollTo(0, Number(savedY) || 0);
+        page.style.scrollBehavior = previousScrollBehavior;
+        try { sessionStorage.removeItem(scrollKey); } catch (_) {}
+      };
+
+      document.addEventListener('DOMContentLoaded', restorePosition, { once: true });
+      window.addEventListener('load', () => {
+        requestAnimationFrame(() => {
+          restorePosition();
+          window.setTimeout(() => {
+            restorePosition();
+            history.scrollRestoration = previousScrollRestoration;
+          }, 80);
+        });
+      }, { once: true });
+    }
+
+    document.addEventListener('submit', (event) => {
+      if (event.target?.id !== formId) return;
+      try { sessionStorage.setItem(scrollKey, String(window.scrollY)); } catch (_) {}
+    }, true);
+  })();
+</script>
+
 <section class="mc-contact" id="mc-contact-{{ block.id }}" {{ block.shopify_attributes }}>
   <div class="mc-contact__hero">
     {% if block.settings.hero_image != blank %}
@@ -44,7 +105,11 @@
           {% assign contact_form_id = 'ContactForm-' | append: block.id %}
           {% form 'contact', id: contact_form_id %}
             {% if form.posted_successfully? %}
-              <p class="mc-contact__notice" role="status">Thank you. Your message has been sent.</p>
+              <div class="mc-contact__success-popup" role="status" aria-live="polite">
+                <span class="mc-contact__success-icon">{% render 'mc-contact-icon', icon: 'check' %}</span>
+                <strong>Message sent</strong>
+                <p>Thank you. Your message has been sent.</p>
+              </div>
             {% endif %}
             {% if form.errors %}
               <div class="mc-contact__error" role="alert">{{ form.errors | default_errors }}</div>
@@ -108,6 +173,47 @@
 
 {% stylesheet %}
   .mc-contact{--mc-plum:#650d45;--mc-pink:#bd075d;--mc-ink:#261522;--mc-line:#ecd8dd;color:var(--mc-ink);background:#fffaf7;font-family:var(--font-body--family)}.mc-contact *{box-sizing:border-box}.mc-contact__container{width:min(1160px,calc(100% - 48px));margin-inline:auto}.mc-contact h1,.mc-contact h2,.mc-contact h3{font-family:inherit;line-height:1.12;letter-spacing:-.025em}.mc-contact__hero,.mc-contact__help{position:relative;isolation:isolate;overflow:hidden;background:#f6e9e2}.mc-contact__hero{min-height:310px;display:flex;align-items:center}.mc-contact__hero-image,.mc-contact__help-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}.mc-contact__hero-content{padding-block:45px;position:relative}.mc-contact__hero-content>*{max-width:510px}.mc-contact__eyebrow{color:var(--mc-plum);font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}.mc-contact__eyebrow:before,.mc-contact__eyebrow:after{content:'';display:inline-block;width:40px;height:1px;margin:0 12px 4px 0;background:var(--mc-pink)}.mc-contact__eyebrow:after{margin:0 0 4px 12px}.mc-contact__hero h1{font-size:clamp(44px,6vw,76px);margin:15px 0}.mc-contact__hero-content>p:last-child{font-size:16px;line-height:1.55}.mc-contact__body{padding-block:32px 26px}.mc-contact__columns{display:grid;grid-template-columns:42% 1fr;gap:24px;align-items:stretch}.mc-contact__card{background:#fffdfb;border:1px solid var(--mc-line);border-radius:16px;box-shadow:0 4px 16px #3d122510;overflow:hidden}.mc-contact__details{padding:30px 36px;background:linear-gradient(140deg,#fff8f4,#fffdfb)}.mc-contact__details h2{font-size:35px;margin:0 0 25px}.mc-contact__details h2:after{content:'';display:block;width:55px;height:3px;background:var(--mc-pink);margin-top:10px}.mc-contact__details-list{padding:0;margin:0;list-style:none;display:grid;gap:25px}.mc-contact__details-list li{display:flex;gap:16px;align-items:flex-start}.mc-contact__round-icon{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#f4dfe4;color:var(--mc-plum);font-size:27px}.mc-contact__details-list strong,.mc-contact__details-list a,.mc-contact__details-list li span:not(.mc-contact__round-icon){display:block}.mc-contact__details-list strong{font-size:17px;color:var(--mc-plum)}.mc-contact__details-list a,.mc-contact__details-list li div>span{color:#222;font-size:15px;line-height:1.4}.mc-contact__form-title{display:flex;align-items:center;gap:12px;margin:0;padding:18px 28px;background:var(--mc-pink);color:#fff;font-size:27px}.mc-contact__form-title span{display:inline-flex;flex:none}.mc-contact__form-inner{padding:24px 30px 30px}.mc-contact__fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}.mc-contact__field--full{grid-column:1/-1}.mc-contact__field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}.mc-contact__field label>span:not(.mc-contact__optional){color:var(--mc-pink)}.mc-contact__optional{font-weight:400;color:#666}.mc-contact__field input,.mc-contact__field textarea,.mc-contact__newsletter input{display:block;width:100%;font:inherit;background:#fff;border:1px solid #b9adb1;border-radius:7px;padding:12px 14px;color:var(--mc-ink)}.mc-contact__field textarea{resize:vertical;min-height:120px}.mc-contact__field input:focus,.mc-contact__field textarea:focus,.mc-contact__newsletter input:focus{outline:2px solid var(--mc-pink);outline-offset:2px}.mc-contact__button{display:inline-flex;justify-content:center;align-items:center;gap:14px;background:var(--mc-pink);color:white;border:1px solid var(--mc-pink);border-radius:7px;padding:13px 22px;text-decoration:none;font-family:inherit;font-weight:700;font-size:14px;line-height:1.2;cursor:pointer;text-transform:uppercase}.mc-contact__button:hover{background:var(--mc-plum)}.mc-contact__button--wide{width:100%;margin-top:19px}.mc-contact__notice{padding:10px 14px;color:#235b39;background:#e6f4e9;border-radius:6px}.mc-contact__error{color:#9d1d31}.mc-contact__center-heading{text-align:center;font-size:36px;margin:0 0 24px}.mc-contact__center-heading:before,.mc-contact__center-heading:after{content:'';display:inline-block;width:65px;height:1px;background:var(--mc-pink);vertical-align:middle;margin:0 18px}.mc-contact__stores{padding-top:35px}.mc-contact__store-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.mc-contact__store{display:flex;align-items:center;gap:14px;min-height:86px;border:1px solid var(--mc-line);border-radius:12px;background:#fff9f8;box-shadow:0 4px 10px #3d12250c;padding:14px 20px}.mc-contact__store-icon{display:inline-flex;color:var(--mc-plum)}.mc-contact__store-icon svg{width:30px;height:30px}.mc-contact__store div{flex:1}.mc-contact__store strong,.mc-contact__store div span{display:block}.mc-contact__store div span{font-size:14px;margin-top:3px}.mc-contact__store a{color:var(--mc-plum);font-weight:700;text-underline-offset:3px;white-space:nowrap}.mc-contact__help{min-height:285px;display:flex;align-items:center;margin-top:8px}.mc-contact__help-content{padding-block:40px}.mc-contact__help h2{font-size:clamp(34px,4vw,52px);margin:0 0 12px;max-width:480px}.mc-contact__help p{max-width:430px;line-height:1.5;margin:0 0 22px}.mc-contact__why{padding-block:36px 30px}.mc-contact__benefits{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}.mc-contact__benefits>div{padding:8px 28px 18px}.mc-contact__benefits>div+div{border-left:1px solid var(--mc-line)}.mc-contact__benefits span{display:inline-flex;color:var(--mc-pink)}.mc-contact__benefits span svg{width:38px;height:38px}.mc-contact__benefits h3{font-size:22px;margin:7px 0}.mc-contact__benefits p{font-size:14px;line-height:1.5;margin:0}.mc-contact__newsletter{display:flex;align-items:center;gap:25px;background:#f7e9ea;border-radius:12px;padding:20px 28px;margin-bottom:36px}.mc-contact__newsletter h2{font-size:27px;white-space:nowrap;margin:0}.mc-contact__newsletter>p{border-left:1px solid #cfaeb8;padding-left:20px;max-width:275px;font-size:14px;line-height:1.4;margin:0}.mc-contact__newsletter-form{display:flex;gap:10px;flex:1;flex-wrap:wrap}.mc-contact__newsletter-form input{flex:1;min-width:180px}.mc-contact__newsletter-form p,.mc-contact__newsletter-form div{width:100%;margin:0}@media(max-width:850px){.mc-contact__columns{grid-template-columns:1fr}.mc-contact__hero{min-height:300px}.mc-contact__hero-content>*{max-width:55%}.mc-contact__newsletter{flex-wrap:wrap}.mc-contact__newsletter-form{flex-basis:100%}}@media(max-width:640px){.mc-contact__container{width:min(100% - 32px,500px)}.mc-contact__hero{min-height:420px;align-items:flex-start}.mc-contact__hero-image{height:55%;top:auto;object-position:right center}.mc-contact__hero-content{padding-block:30px 220px}.mc-contact__hero-content>*{max-width:100%}.mc-contact__hero h1{font-size:48px}.mc-contact__hero-content>p:last-child{font-size:14px}.mc-contact__body{padding-top:18px}.mc-contact__details,.mc-contact__form-inner{padding:24px}.mc-contact__fields{grid-template-columns:1fr}.mc-contact__center-heading{font-size:29px}.mc-contact__center-heading:before,.mc-contact__center-heading:after{width:22px;margin:0 8px}.mc-contact__store-grid,.mc-contact__benefits{grid-template-columns:1fr}.mc-contact__store{flex-wrap:wrap}.mc-contact__benefits>div+div{border-left:0;border-top:1px solid var(--mc-line)}.mc-contact__help{min-height:410px;align-items:flex-start}.mc-contact__help-image{height:50%;top:auto;object-position:right center}.mc-contact__help-content{padding-block:25px 220px}.mc-contact__help h2{font-size:34px}.mc-contact__newsletter{gap:12px;padding:20px}.mc-contact__newsletter>p{border:0;padding:0;max-width:none}.mc-contact__newsletter-form{flex-basis:100%}.mc-contact__newsletter-form .mc-contact__button{width:100%}}
+  .mc-contact__success-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 10000;
+    width: min(420px, calc(100vw - 32px));
+    padding: 30px 32px;
+    transform: translate(-50%, -50%);
+    border: 1px solid var(--mc-line);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 18px 60px #26152238;
+    color: var(--mc-ink);
+    text-align: center;
+    animation: mc-contact-success-hide 160ms ease-in 4s forwards;
+  }
+
+  .mc-contact__success-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #f7e5ee;
+    color: var(--mc-pink);
+  }
+
+  .mc-contact__success-popup strong {
+    display: block;
+    font-size: 20px;
+  }
+
+  .mc-contact__success-popup p {
+    margin: 8px 0 0;
+    line-height: 1.5;
+  }
+
+  @keyframes mc-contact-success-hide {
+    to { opacity: 0; visibility: hidden; }
+  }
 {% endstylesheet %}
 
 {% schema %}

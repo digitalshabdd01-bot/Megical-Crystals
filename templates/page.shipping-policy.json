@@ -1,0 +1,17 @@
+{
+  "sections": {
+    "shipping": {
+      "type": "mc-shipping-policy",
+      "blocks": {
+        "delivery": {"type":"faq","settings":{"icon":"box","question":"How long does it take to deliver my order?","answer":"<p>Our courier partners typically deliver orders to metro cities in India within next day to 3 days. For non-metro areas, delivery typically takes 2 to 7 days from dispatch. Orders are usually dispatched within 2 to 4 working days. If you have questions, please contact us at <a href=\"mailto:magicalcrystals.uk@gmail.com\">magicalcrystals.uk@gmail.com</a>.</p>"}},
+        "safety": {"type":"faq","settings":{"icon":"shield","question":"Is my shipment safe?","answer":"<p>All shipments are packaged with great care using bubble wrap and newspaper. They are then packed in a corrugated box or polybag, depending on the size of the packet.</p>"}},
+        "tracking": {"type":"faq","settings":{"icon":"pin","question":"Can I track my shipment?","answer":"<p>Yes. You can track your shipment online. Shipments within India are sent through courier partners such as Delhivery. Once your order is dispatched, you will receive an email with a tracking ID and instructions.</p>"}},
+        "costs": {"type":"faq","settings":{"icon":"coins","question":"Are there any hidden costs (sales tax, octroi, etc.)?","answer":"<p>No. The amount shown when you place your order and on your order receipt is the product cost. Any applicable octroi is paid by the company.</p>"}},
+        "international": {"type":"faq","settings":{"icon":"globe","question":"Do you also offer international shipping? Which countries do you ship to?","answer":"<p>Yes. We ship to more than 100 countries. Contact <a href=\"mailto:magicalcrystals.uk@gmail.com\">magicalcrystals.uk@gmail.com</a> to learn about shipping to your country.</p>"}}
+      },
+      "block_order": ["delivery","safety","tracking","costs","international"],
+      "settings": {}
+    }
+  },
+  "order": ["shipping"]
+}
