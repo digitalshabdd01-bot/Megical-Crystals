@@ -1,0 +1,134 @@
+{% comment %}
+  Editable Return Policy content for the existing return-policy page template.
+  The shared theme layout provides the header and footer.
+{% endcomment %}
+
+<section class="mc-return" id="mc-return-{{ section.id }}">
+  <div class="mc-return__hero">
+    {% if section.settings.hero_image != blank %}
+      {{ section.settings.hero_image | image_url: width: 2200 | image_tag: class: 'mc-return__hero-image', loading: 'eager', fetchpriority: 'high', widths: '750, 1100, 1500, 2200', sizes: '100vw', alt: '' }}
+    {% else %}
+      <img class="mc-return__hero-image" src="{{ 'mc-contact-hero.png' | asset_url }}" width="1768" height="898" alt="" loading="eager">
+    {% endif %}
+    <div class="mc-return__wrap mc-return__hero-content">
+      {% if section.settings.eyebrow != blank %}<p class="mc-return__eyebrow">{{ section.settings.eyebrow | escape }}</p>{% endif %}
+      <h1>{{ section.settings.heading | escape }}</h1>
+      {% if section.settings.intro != blank %}<p class="mc-return__intro">{{ section.settings.intro | escape }}</p>{% endif %}
+    </div>
+  </div>
+
+  <div class="mc-return__wrap mc-return__content">
+    <div class="mc-return__highlights">
+      {% for block in section.blocks %}
+        {% if block.type == 'highlight' %}
+          <div class="mc-return__highlight" {{ block.shopify_attributes }}>
+            <span class="mc-return__highlight-icon" aria-hidden="true">{% render 'mc-return-icon', icon: block.settings.icon %}</span>
+            <div>
+              <strong>{{ block.settings.heading | escape }}</strong>
+              {% if block.settings.text != blank %}<p>{{ block.settings.text | escape }}</p>{% endif %}
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if section.settings.details_heading != blank %}<h2 class="mc-return__details-heading">{{ section.settings.details_heading | escape }}</h2>{% endif %}
+    <div class="mc-return__policies">
+      {% assign policy_index = 0 %}
+      {% for block in section.blocks %}
+        {% if block.type == 'policy' %}
+          {% assign policy_index = policy_index | plus: 1 %}
+          <div class="mc-return__policy" {{ block.shopify_attributes }}>
+            <div class="mc-return__policy-desktop">
+              <div class="mc-return__policy-label">
+                <span class="mc-return__policy-icon" aria-hidden="true">{% render 'mc-return-icon', icon: block.settings.icon %}</span>
+                <h3>{{ block.settings.heading | escape }}{% if block.settings.subtitle != blank %}<small>{{ block.settings.subtitle | escape }}</small>{% endif %}</h3>
+              </div>
+              <div class="mc-return__policy-text mc-return__rte">{{ block.settings.body }}</div>
+            </div>
+            <details class="mc-return__policy-mobile" {% if policy_index == 1 and section.settings.open_first_policy %}open{% endif %}>
+              <summary>
+                <span class="mc-return__policy-icon" aria-hidden="true">{% render 'mc-return-icon', icon: block.settings.icon %}</span>
+                <span class="mc-return__policy-title">{{ block.settings.heading | escape }}{% if block.settings.subtitle != blank %}<small>{{ block.settings.subtitle | escape }}</small>{% endif %}</span>
+                <span class="mc-return__toggle" aria-hidden="true"></span>
+              </summary>
+              <div class="mc-return__policy-text mc-return__rte">{{ block.settings.body }}</div>
+            </details>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<style>
+  .mc-return{--mc-return-accent:#bd075d;--mc-return-plum:#650d45;--mc-return-line:#e9c9d6;--mc-return-ink:#20171d;background:#fff9f8;color:var(--mc-return-ink);font-family:var(--font-body--family)}
+  .mc-return *{box-sizing:border-box}
+  .mc-return__wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+  .mc-return__hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:310px;overflow:hidden;background:#f8e6eb}
+  .mc-return__hero-image{position:absolute;inset:0;width:100%;height:100%;z-index:-1;object-fit:cover;object-position:center}
+  .mc-return__hero-content{padding-block:48px}
+  .mc-return__hero-content>*{max-width:560px}
+  .mc-return__eyebrow{display:flex;align-items:center;gap:11px;margin:0;color:var(--mc-return-plum);font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+  .mc-return__eyebrow:before,.mc-return__eyebrow:after{content:'';width:33px;height:1px;flex:none;background:var(--mc-return-accent)}
+  .mc-return h1,.mc-return h2,.mc-return h3{font-family:inherit;letter-spacing:-.035em;line-height:1.12}
+  .mc-return__hero h1{font-size:clamp(39px,5vw,62px);margin:22px 0 14px}
+  .mc-return__intro{font-size:17px;line-height:1.45;margin:0}
+  .mc-return__content{padding-block:22px 34px}
+  .mc-return__highlights{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:30px}
+  .mc-return__highlight{display:flex;gap:14px;align-items:center;min-width:0;padding:5px 17px}
+  .mc-return__highlight+.mc-return__highlight{border-inline-start:1px solid var(--mc-return-line)}
+  .mc-return__highlight-icon{display:grid;place-items:center;flex:none;width:54px;height:54px;border-radius:50%;background:#f9e8ef;color:var(--mc-return-accent)}
+  .mc-return__highlight-icon svg{width:31px;height:31px}
+  .mc-return__highlight strong{display:block;font-size:15px;line-height:1.3}
+  .mc-return__highlight p{margin:3px 0 0;font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+  .mc-return__details-heading{display:none}
+  .mc-return__policies{display:grid;gap:10px}
+  .mc-return__policy{min-width:0;overflow:hidden;border:1px solid var(--mc-return-line);border-radius:12px;background:linear-gradient(100deg,#fff6f8,#fffafb)}
+  .mc-return__policy-desktop{display:grid;grid-template-columns:27% 1fr;min-width:0;padding:13px 22px}
+  .mc-return__policy-label{display:flex;gap:20px;align-items:center;min-width:0;padding-inline-end:18px;border-inline-end:1px solid var(--mc-return-accent)}
+  .mc-return__policy-icon{display:grid;place-items:center;flex:none;width:66px;height:66px;color:var(--mc-return-accent)}
+  .mc-return__policy-icon svg{width:43px;height:43px}
+  .mc-return__policy-label h3{margin:0;font-size:20px;overflow-wrap:anywhere}
+  .mc-return__policy-label small,.mc-return__policy-title small{display:block;margin-top:3px;font-size:.8em;font-weight:500;letter-spacing:0}
+  .mc-return__policy-text{padding:0 0 0 28px;font-size:13px;line-height:1.45;overflow-wrap:anywhere}
+  .mc-return__rte p{margin:0 0 8px}
+  .mc-return__rte p:last-child{margin-bottom:0}
+  .mc-return__rte ul{margin:0;padding-inline-start:18px}
+  .mc-return__rte li+li{margin-top:3px}
+  .mc-return__rte a{color:var(--mc-return-plum);font-weight:600;text-underline-offset:2px}
+  .mc-return__policy-mobile{display:none}
+  @media(max-width:900px){.mc-return__highlights{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.mc-return__highlight{border:1px solid var(--mc-return-line);border-radius:11px;background:#fff9fb;min-height:82px}.mc-return__highlight+.mc-return__highlight{border-inline-start:1px solid var(--mc-return-line)}.mc-return__policy-desktop{grid-template-columns:30% 1fr}}
+  @media(max-width:640px){.mc-return__wrap{width:min(100% - 28px,500px)}.mc-return__hero{min-height:305px;align-items:flex-start}.mc-return__hero-image{object-position:60% center}.mc-return__hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#f9e6ebfa 0%,#f9e6ebdc 52%,#f9e6eb22 100%)}.mc-return__hero-content{padding-block:25px}.mc-return__hero-content>*{max-width:290px}.mc-return__hero h1{font-size:clamp(33px,10vw,45px);margin:15px 0 11px}.mc-return__intro{font-size:15px;max-width:265px}.mc-return__content{padding-block:15px 28px}.mc-return__highlights{gap:8px;margin-bottom:20px}.mc-return__highlight{gap:8px;padding:9px 7px;min-height:78px}.mc-return__highlight-icon{width:38px;height:38px}.mc-return__highlight-icon svg{width:25px;height:25px}.mc-return__highlight strong{font-size:13px}.mc-return__highlight p{font-size:11px}.mc-return__details-heading{display:flex;align-items:center;justify-content:center;gap:13px;margin:0 0 16px;color:var(--mc-return-plum);font-size:25px;text-align:center}.mc-return__details-heading:before,.mc-return__details-heading:after{content:'';width:38px;height:1px;background:var(--mc-return-accent)}.mc-return__policies{gap:8px}.mc-return__policy-desktop{display:none}.mc-return__policy-mobile{display:block}.mc-return__policy-mobile summary{display:flex;align-items:center;gap:10px;min-height:54px;padding:6px 12px;list-style:none;cursor:pointer}.mc-return__policy-mobile summary::-webkit-details-marker{display:none}.mc-return__policy-mobile summary:focus-visible{outline:2px solid var(--mc-return-accent);outline-offset:-3px}.mc-return__policy-mobile .mc-return__policy-icon{width:35px;height:35px;border-radius:50%;background:#fae8ef}.mc-return__policy-mobile .mc-return__policy-icon svg{width:23px;height:23px}.mc-return__policy-title{flex:1;min-width:0;font-size:16px;font-weight:700;line-height:1.2}.mc-return__toggle{position:relative;flex:none;width:16px;height:16px;color:var(--mc-return-accent)}.mc-return__toggle:before,.mc-return__toggle:after{content:'';position:absolute;top:7px;left:1px;width:14px;height:2px;background:currentColor}.mc-return__toggle:after{transform:rotate(90deg)}.mc-return__policy-mobile[open] .mc-return__toggle:after{display:none}.mc-return__policy-mobile[open] summary{background:#fffafb}.mc-return__policy-mobile .mc-return__policy-text{padding:12px 17px 17px 35px;background:#fff2f6;border-top:1px solid #f2dce5;font-size:13px}}
+  @media(max-width:350px){.mc-return__highlights{grid-template-columns:1fr}.mc-return__highlight{min-height:65px}}
+</style>
+
+{% schema %}
+{
+  "name": "MC Return Policy",
+  "settings": [
+    {"type":"header","content":"Banner"},
+    {"type":"image_picker","id":"hero_image","label":"Banner image"},
+    {"type":"text","id":"eyebrow","label":"Small heading","default":"Returns & Refunds"},
+    {"type":"text","id":"heading","label":"Page heading","default":"Return & Refund Policy"},
+    {"type":"textarea","id":"intro","label":"Introduction","default":"A simple and transparent policy for returns, refunds and exchanges."},
+    {"type":"header","content":"Policy details"},
+    {"type":"text","id":"details_heading","label":"Mobile policy heading","default":"Policy Details"},
+    {"type":"checkbox","id":"open_first_policy","label":"Open first mobile policy by default","default":true}
+  ],
+  "blocks": [
+    {"type":"highlight","name":"Policy highlight","settings":[
+      {"type":"select","id":"icon","label":"Icon","options":[{"value":"calendar","label":"Calendar"},{"value":"box","label":"Box"},{"value":"exchange","label":"Exchange"},{"value":"headset","label":"Help"}],"default":"calendar"},
+      {"type":"text","id":"heading","label":"Heading","default":"Policy highlight"},
+      {"type":"text","id":"text","label":"Supporting text","default":"Add short policy information"}
+    ]},
+    {"type":"policy","name":"Policy section","settings":[
+      {"type":"select","id":"icon","label":"Icon","options":[{"value":"return","label":"Return"},{"value":"wallet","label":"Refund"},{"value":"clock","label":"Clock"},{"value":"tag","label":"Sale tag"},{"value":"exchange","label":"Exchange"},{"value":"gift","label":"Gift"},{"value":"truck","label":"Shipping"},{"value":"alert","label":"Important"}],"default":"return"},
+      {"type":"text","id":"heading","label":"Heading","default":"Policy section"},
+      {"type":"text","id":"subtitle","label":"Optional subtitle"},
+      {"type":"richtext","id":"body","label":"Policy text","default":"<p>Add policy details here.</p>"}
+    ]}
+  ],
+  "presets": [{"name":"MC Return Policy"}]
+}
+{% endschema %}
